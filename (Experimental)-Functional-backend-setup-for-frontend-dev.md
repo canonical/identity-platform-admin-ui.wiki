@@ -257,5 +257,9 @@ curl http://localhost:8000/api/v0/identities
 curl: (52) Empty reply from server
 ```
 This also happens on various other endpoints like `/schemas`, although `/idps` and `clients` does return data for GET requests. Haven't tested POST requests.
-#### 2. Communicate with host machine
+#### 2. Missing dependencies in Juju deployment
+Currently the Juju deployment does not have the following dependencies:
+ - OpenFGA
+ - Ory/oathkeeper
+#### 3. Communicate with host machine
 The setup is done in an LXD VM for environment isolation. The steps above manages to deploy the admin-ui backend in an k8s cluster inside the VM, however, ideally for developing the frontend we should spin up a web server running on the host machine and proxy traffic to the backend running within the VM. Haven't quite managed to get that working.
