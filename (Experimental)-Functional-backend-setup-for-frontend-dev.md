@@ -272,3 +272,5 @@ Currently the Juju deployment does not have the following dependencies:
  - Ory/oathkeeper
 #### 2. Communicate with host machine
 The setup is done in an LXD VM for environment isolation. The steps above manages to deploy the admin-ui backend in an k8s cluster inside the VM, however, ideally for developing the frontend we should spin up a web server running on the host machine and proxy traffic to the backend running within the VM. Haven't quite managed to get that working.
+#### 3. Endpoints still returns no data after posting to them
+ - /schemas
