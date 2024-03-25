@@ -106,7 +106,24 @@ data:
   # KRATOS_ADMIN_URL: http://kratos-public.default.svc.cluster.local
   # HYDRA_ADMIN_URL: http://hydra-admin.default.svc.cluster.local:4445
   # OATHKEEPER_PUBLIC_URL: http://oathkeeper-api.default.svc.cluster.local:4456
-  KRATOS_PUBLIC_URL: http://kratos.iam.svc.cluster.local
+  KRATOS_PUBLIC_URL: http://kratos.iam.svc.cluster.local:4433
+  KRATOS_ADMIN_URL: http://kratos.iam.svc.cluster.local:4434
+  HYDRA_ADMIN_URL: http://hydra.iam.svc.cluster.local:4445
+  OATHKEEPER_PUBLIC_URL: http://oathkeeper-api.iam.svc.cluster.local:4456
+  IDP_CONFIGMAP_NAME: idps
+  # IDP_CONFIGMAP_NAMESPACE: default
+  IDP_CONFIGMAP_NAMESPACE: iam
+  SCHEMAS_CONFIGMAP_NAME: identity-schemas
+  # SCHEMAS_CONFIGMAP_NAMESPACE: default
+  SCHEMAS_CONFIGMAP_NAMESPACE: iam
+  RULES_CONFIGMAP_NAME: oathkeeper-rules
+  RULES_CONFIGMAP_FILE_NAME: access-rules.json
+  # RULES_CONFIGMAP_NAMESPACE: default
+  RULES_CONFIGMAP_NAMESPACE: iam
+  OPENFGA_API_SCHEME: http
+  OPENFGA_API_HOST: openfga.default.svc.cluster.local:8080
+  OPENFGA_API_TOKEN: "42"
+  AUTHORIZATION_ENABLED: "false"m.svc.cluster.local
   KRATOS_ADMIN_URL: http://kratos.iam.svc.cluster.local
   HYDRA_ADMIN_URL: http://hydra.iam.svc.cluster.local:4445
   OATHKEEPER_PUBLIC_URL: http://oathkeeper-api.iam.svc.cluster.local:4456
@@ -249,17 +266,9 @@ curl http://localhost:8000/api/v0/idps
 
 
 ## Open Issues
-#### 1. Communication between admin-ui deployment and IAM stack doesn't seem to be working properly
-Try hitting the `/api/v0/identities` endpoint (which should communicate with the Kratos API) results in the following response:
-```
-curl http://localhost:8000/api/v0/identities
-
-curl: (52) Empty reply from server
-```
-This also happens on various other endpoints like `/schemas`, although `/idps` and `clients` does return data for GET requests. Haven't tested POST requests.
-#### 2. Missing dependencies in Juju deployment
+#### 1. Missing dependencies in Juju deployment
 Currently the Juju deployment does not have the following dependencies:
  - OpenFGA
  - Ory/oathkeeper
-#### 3. Communicate with host machine
+#### 2. Communicate with host machine
 The setup is done in an LXD VM for environment isolation. The steps above manages to deploy the admin-ui backend in an k8s cluster inside the VM, however, ideally for developing the frontend we should spin up a web server running on the host machine and proxy traffic to the backend running within the VM. Haven't quite managed to get that working.
