@@ -9,7 +9,7 @@ apt install make
 sudo ln -s /snap/rockcraft/current/bin/skopeo /usr/local/bin/skopeo
 
 # cluster dependencies
-snap install microk8s --channel strict-1.28
+snap install microk8s --channel=1.28-strict/stable
 microk8s status --wait-ready
 microk8s enable registry
 # ensure kubectl is configured to use microk8s
