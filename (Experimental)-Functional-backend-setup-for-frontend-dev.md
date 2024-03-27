@@ -123,7 +123,7 @@ data:
   OPENFGA_API_SCHEME: http
   OPENFGA_API_HOST: openfga.default.svc.cluster.local:8080
   OPENFGA_API_TOKEN: "42"
-  AUTHORIZATION_ENABLED: "false"m.svc.cluster.local
+  AUTHORIZATION_ENABLED: "false"
   KRATOS_ADMIN_URL: http://kratos.iam.svc.cluster.local
   HYDRA_ADMIN_URL: http://hydra.iam.svc.cluster.local:4445
   OATHKEEPER_PUBLIC_URL: http://oathkeeper-api.iam.svc.cluster.local:4456
