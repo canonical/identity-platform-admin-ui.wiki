@@ -58,7 +58,7 @@ This will spin up several dependencies including Hydra, Kratos and Postgres in s
 ```
 juju bootstrap # choose option microk8s
 juju add-model iam
-juju deploy identity-platform --trust --channel 0.1/edge
+juju deploy identity-platform --trust --channel latest/edge
 juju status --watch 1s
 ```
 
