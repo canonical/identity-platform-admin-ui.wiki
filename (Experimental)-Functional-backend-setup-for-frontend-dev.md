@@ -94,6 +94,7 @@ postgresql-k8s                                  ClusterIP      10.152.183.132   
 #### 2. Update and apply admin-ui `configMap`
 Then you will need to update the `identity-platform-admin-ui` `configMap` located at `deployments/kubectl/configMap.yaml` to what is shown below:
 ```
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -113,24 +114,7 @@ data:
   IDP_CONFIGMAP_NAME: idps
   # IDP_CONFIGMAP_NAMESPACE: default
   IDP_CONFIGMAP_NAMESPACE: iam
-  SCHEMAS_CONFIGMAP_NAME: identity-schemas
-  # SCHEMAS_CONFIGMAP_NAMESPACE: default
-  SCHEMAS_CONFIGMAP_NAMESPACE: iam
-  RULES_CONFIGMAP_NAME: oathkeeper-rules
-  RULES_CONFIGMAP_FILE_NAME: access-rules.json
-  # RULES_CONFIGMAP_NAMESPACE: default
-  RULES_CONFIGMAP_NAMESPACE: iam
-  OPENFGA_API_SCHEME: http
-  OPENFGA_API_HOST: openfga.default.svc.cluster.local:8080
-  OPENFGA_API_TOKEN: "42"
-  AUTHORIZATION_ENABLED: "false"
-  KRATOS_ADMIN_URL: http://kratos.iam.svc.cluster.local
-  HYDRA_ADMIN_URL: http://hydra.iam.svc.cluster.local:4445
-  OATHKEEPER_PUBLIC_URL: http://oathkeeper-api.iam.svc.cluster.local:4456
-  IDP_CONFIGMAP_NAME: idps
-  # IDP_CONFIGMAP_NAMESPACE: default
-  IDP_CONFIGMAP_NAMESPACE: iam
-  SCHEMAS_CONFIGMAP_NAME: identity-schemas
+  SCHEMAS_CONFIGMAP_NAME: kube-root-ca.crt
   # SCHEMAS_CONFIGMAP_NAMESPACE: default
   SCHEMAS_CONFIGMAP_NAMESPACE: iam
   RULES_CONFIGMAP_NAME: oathkeeper-rules
