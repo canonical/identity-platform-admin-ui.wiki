@@ -237,7 +237,7 @@ kubectl get pods -n iam
 ```
 Then deploy the admin-ui service for networking with (this will assign a `ClusterIP` service to the admin-ui deployment with port 80 exposed):
 ```
-kubectl apply -f deployments/kubectl/service.yaml
+kubectl apply -f deployments/kubectl/service.yaml -n iam
 ```
 To allow host communication with admin-ui, you should port forward to the port that is exposed by the admin-ui service. You can do this with:
 ```
