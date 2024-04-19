@@ -141,6 +141,25 @@ There are 2 ways to have this setup:
   - user: user:*
     relation: can_view
     object: scheme:global
+  #### privileged permissions  
+  - user: privileged:superuser
+    relation: privileged
+    object: provider:global
+  - user: privileged:superuser
+    relation: privileged
+    object: role:global
+  - user: privileged:superuser
+    relation: privileged
+    object: group:global
+  - user: privileged:superuser
+    relation: privileged
+    object: client:global
+  - user: privileged:superuser
+    relation: privileged
+    object: identity:global
+  - user: privileged:superuser
+    relation: privileged
+    object: scheme:global
   ```
   </details>
 
