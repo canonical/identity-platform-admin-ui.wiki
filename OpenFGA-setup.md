@@ -160,6 +160,9 @@ There are 2 ways to have this setup:
   - user: privileged:superuser
     relation: privileged
     object: scheme:global
+  - user: privileged:superuser
+    relation: privileged
+    object: rule:global
   ```
   </details>
 
