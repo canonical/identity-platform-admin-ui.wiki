@@ -122,47 +122,6 @@ There are 2 ways to have this setup:
   - object: role:janitor
     user: group:c-level#member
     relation: assignee
-  #### global view  
-  - user: user:*
-    relation: can_view
-    object: provider:global
-  - user: user:*
-    relation: can_view
-    object: role:global
-  - user: user:*
-    relation: can_view
-    object: group:global
-  - user: user:*
-    relation: can_view
-    object: client:global
-  - user: user:*
-    relation: can_view
-    object: identity:global
-  - user: user:*
-    relation: can_view
-    object: scheme:global
-  #### privileged permissions  
-  - user: privileged:superuser
-    relation: privileged
-    object: provider:global
-  - user: privileged:superuser
-    relation: privileged
-    object: role:global
-  - user: privileged:superuser
-    relation: privileged
-    object: group:global
-  - user: privileged:superuser
-    relation: privileged
-    object: client:global
-  - user: privileged:superuser
-    relation: privileged
-    object: identity:global
-  - user: privileged:superuser
-    relation: privileged
-    object: scheme:global
-  - user: privileged:superuser
-    relation: privileged
-    object: rule:global
   ```
   </details>
 
