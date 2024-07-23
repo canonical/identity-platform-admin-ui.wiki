@@ -131,3 +131,12 @@ login credentials to use are those defined in the dex configmap under the `confi
 ```
 
 
+
+Due to the new email `admin@example.com` which is used as the authorization identifier, the seeding for [OpenFGA](https://github.com/canonical/identity-platform-admin-ui/wiki/OpenFGA-setup) needs to include a new tuple
+
+```yaml
+- object: privileged:superuser
+  user: user:admin@example.com
+  relation: admin
+```   
+
