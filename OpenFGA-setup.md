@@ -125,11 +125,11 @@ There are 2 ways to have this setup:
   ```
   </details>
 
-### UI Authorization 
+### UI Authorization (Browser users use case)
 
-UI authorization will follow what has been described in the spec [ID036](https://docs.google.com/document/d/1zIYIMAVMJ9LKDe2bwFW2FZfahnq0aoUrOkWx7IVsHXA/edit)
+UI authentication will be cookie based and will follow what has been described in the spec [ID036](https://docs.google.com/document/d/1zIYIMAVMJ9LKDe2bwFW2FZfahnq0aoUrOkWx7IVsHXA/edit).
 
-User identifier is going to be the email, to allow access to resources a correspondent OpenFGA tuple will look like
+For authorization, user identifier is going to be the email, to allow access to resources a correspondent OpenFGA tuple will look like
 
 ```yaml
 - object: privileged:superuser
@@ -139,16 +139,16 @@ User identifier is going to be the email, to allow access to resources a corresp
 
 
 
-### REST API Authorization
+### REST API Authorization for service accounts (CLI use case)
 
-API authorization has been moved to use full OIDC, this means that to use the REST api now you need to have a valid client enabled to perform the Client Credentials Flow
+API authorization has been moved to use full OIDC, this means that to use the REST api now you need to have a valid OAuth2 client enabled to perform the Client Credentials Flow to retrieve an `Access Token`.
 
-each API call will need to pass the `Authorization: Bearer <token>` header with the `Access Token`
+Each API call will need to pass the `Authorization: Bearer <token>` header with the `Access Token`
 `service` users (or better clients using this method of authentication) are identified by their [`subject` in the access token](https://github.com/canonical/identity-platform-admin-ui/blob/main/pkg/authentication/principal.go#L66) which will match the `client-id` of the generated client
 
 ```yaml
 - object: privileged:superuser
-  user: user:<oauth-client-id>
+  user: user:<oauth2-client-id>
   relation: admin
 ```
 
