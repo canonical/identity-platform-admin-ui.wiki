@@ -125,29 +125,32 @@ There are 2 ways to have this setup:
   ```
   </details>
 
+### UI Authorization 
 
-### API Authorization
+UI authorization will follow what has been described in the spec [ID036](https://docs.google.com/document/d/1zIYIMAVMJ9LKDe2bwFW2FZfahnq0aoUrOkWx7IVsHXA/edit)
 
-Current API authorization is rudimentary at best, work will go into it in the next 6 months to make it acceptable
-
-for the time being what is needed to be authorized is the header `X-Authorization` with a base64 encoded user value
-
-```bash
-shipperizer in ~/shipperizer/identity-platform-admin-ui on IAM-726 ● λ echo -n shipperizer | base64     
-c2hpcHBlcml6ZXI=
-
-PRIVILEGED_USER=c2hpcHBlcml6ZXI=
-http :8000/api/v0/roles X-Authorization:$PRIVILEGED_USER
-```
-
-
-the tuples involved in this are all those matching a `user` to a `privileged` type
+User identifier is going to be the email, to allow access to resources a correspondent OpenFGA tuple will look like
 
 ```yaml
 - object: privileged:superuser
-  user: user:shipperizer
+  user: user:<email>
   relation: admin
 ```
 
 
-setting the header will enable to get the full list of roles and groups as an admin user, otherwise `anonymous` user will be used
+
+### REST API Authorization
+
+API authorization has been moved to use full OIDC, this means that to use the REST api now you need to have a valid client enabled to perform the Client Credentials Flow
+
+each API call will need to pass the `Authorization: Bearer <token>` header with the `Access Token`
+`service` users (or better clients using this method of authentication) are identified by their [`subject` in the access token](https://github.com/canonical/identity-platform-admin-ui/blob/main/pkg/authentication/principal.go#L66) which will match the `client-id` of the generated client
+
+```yaml
+- object: privileged:superuser
+  user: user:<oauth-client-id>
+  relation: admin
+```
+
+
+
