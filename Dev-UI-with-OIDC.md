@@ -20,7 +20,7 @@ Finally restart the deployment:
 kubectl rollout restart deployment identity-platform-admin-ui
 ```
 
-## UI
+## Frontend
 
 In another Multipass, or on your host machine check out this repo.
 
@@ -61,6 +61,8 @@ ssh -L :8000:<multipass.ip>:3000 ubuntu@<multipass.ip>
 ```
 
 Now you should be able to visit http://localhost:8000 and log in!
+
+### Permissions
 
 To give yourself privileged access install the [FGA CLI](https://github.com/openfga/cli?tab=readme-ov-file#linux-deb-rpm-and-apk-packages) and jq:
 
