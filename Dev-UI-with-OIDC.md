@@ -81,4 +81,8 @@ Set your user email (you can find out which one is being used here: http://local
 USER_EMAIL=<user@example.com>
 ```
 
+Finally create the tuple to give you elevated permissions:
+
+```
 fga --api-url http://127.0.0.1:14457 tuple write --model-id $MODEL_ID --store-id $STORE_ID user:$USER_EMAIL admin privileged:superuser
+```
