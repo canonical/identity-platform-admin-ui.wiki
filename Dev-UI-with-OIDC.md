@@ -25,21 +25,37 @@ kubectl rollout restart deployment identity-platform-admin-ui
 In another Multipass, or on your host machine check out this repo.
 
 Go to the UI directory:
+
 ```
 cd identity-platform-admin-ui/ui/
 ```
+
 Install the dependencies:
+
 ```
 yarn install
 ```
-Now you can run the UI. If you're running the UI locally then you'll need it to use port `8000`:
+
+Create a file named .env.local and enter the IP to your Multipass running the backend:
+
+```
+VITE_PROXY_API_URL=http://<backend.ip>:8000/
+```
+
+Now you can run the UI. If you're running the UI locally then you'll need it to be served using port `8000`:
+
+```
 yarn dev-serve --port 8000
+```
 
 If you're running the the UI in a Multipass then you don't need to set the port:
+
 ```
 yarn dev-serve
 ```
+
 To access the UI running inside a Multipass from your host's localhost you can use a SSH port forward:
+
 ```
 ssh -L :8000:<multipass.ip>:3000 ubuntu@<multipass.ip>
 ```
@@ -47,15 +63,20 @@ ssh -L :8000:<multipass.ip>:3000 ubuntu@<multipass.ip>
 Now you should be able to visit http://localhost:8000 and log in!
 
 To give yourself privileged access install the [FGA CLI](https://github.com/openfga/cli?tab=readme-ov-file#linux-deb-rpm-and-apk-packages) and jq:
+
 ```
 sudo snap install jq
 ```
+
 Set some env vars for store access:
+
 ```
 STORE_ID=$(fga --api-url http://127.0.0.1:14457 store list | jq '.stores[0].id' -r)
 MODEL_ID=$(fga --api-url http://127.0.0.1:14457 model list --store-id $STORE_ID | jq '.authorization_models[0].id' -r)
 ```
+
 Set your user email (you can find out which one is being used here: http://localhost:8000/api/v0/auth/me):
+
 ```
 USER_EMAIL=<user@example.com>
 ```
