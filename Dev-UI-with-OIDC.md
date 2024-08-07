@@ -15,9 +15,15 @@ kubectl edit configmap identity-platform-admin-ui
 ```
 Enter the values for `OAUTH2_CLIENT_ID` and `OAUTH2_CLIENT_SECRET` with the "OAuth2 credentials" founds in LastPass.
 
-Finally restart the deployment:
+Then restart the deployment:
 ```
 kubectl rollout restart deployment identity-platform-admin-ui
+```
+
+Finally cancel the `make dev` that is running and run the following port forward to expose the API via the hosts's address. You will also need to do this each time you start the Multipass to be able to access the API.
+
+```
+kubectl port-forward services/identity-platform-admin-ui 8000:80 --address 0.0.0.0
 ```
 
 ## Frontend
@@ -57,7 +63,7 @@ yarn dev-serve
 To access the UI running inside a Multipass from your host's localhost you can use a SSH port forward:
 
 ```
-ssh -L :8000:<multipass.ip>:3000 ubuntu@<multipass.ip>
+ssh -L :8000:<ui-multipass.ip>:3000 ubuntu@<ui-multipass.ip>
 ```
 
 Now you should be able to visit http://localhost:8000 and log in!
