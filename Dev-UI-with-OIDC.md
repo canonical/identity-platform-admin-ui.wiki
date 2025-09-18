@@ -3,28 +3,8 @@ To be able to log in to the UI with OIDC, both the UI and API need to be accessi
 To achieve this the UI and API need to be running in different containers (the UI can also be run from your host machine) to prevent conflicts on port 8000.
 
 ## Backend
-Begin by creating a Multipass container.
 
-Inside that container set up the backend using the [development setup](https://github.com/canonical/identity-platform-admin-ui?tab=readme-ov-file#development-setup) instructions.
-
-You will also need to add the oauth client credentials.
-
-Edit the config map:
-```
-kubectl edit configmap identity-platform-admin-ui
-```
-Enter the values for `OAUTH2_CLIENT_ID` and `OAUTH2_CLIENT_SECRET` with the "OAuth2 credentials" founds in LastPass.
-
-Then restart the deployment:
-```
-kubectl rollout restart deployment identity-platform-admin-ui
-```
-
-Finally cancel the `make dev` that is running and run the following port forward to expose the API via the hosts's address. You will also need to do this each time you start the Multipass to be able to access the API.
-
-```
-kubectl port-forward services/identity-platform-admin-ui 8000:80 --address 0.0.0.0
-```
+See the [detailed setup guide](https://github.com/canonical/identity-platform-admin-ui/wiki/Detailed-Setup-Instructions).
 
 ## Frontend
 
